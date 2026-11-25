@@ -1,0 +1,43 @@
+enable
+configure terminal
+hostname SW-HQ2
+no ip domain-lookup
+vlan 10
+ name ADMIN
+vlan 20
+ name ENGINEERING
+vlan 30
+ name IT
+vlan 50
+ name SERVERS
+exit
+interface FastEthernet0/1
+ description HQ-PC5 (VLAN 20 ENGINEERING)
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+interface FastEthernet0/2
+ description HQ-PC6 (VLAN 30 IT)
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+interface FastEthernet0/3
+ description HQ-PC7 (VLAN 30 IT)
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+interface FastEthernet0/4
+ description DNS-WEB (VLAN 50 SERVERS)
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+exit
+interface GigabitEthernet0/1
+ description Trunk to SW-HQ1 G0/2
+ switchport mode trunk
+exit
+end
+write memory

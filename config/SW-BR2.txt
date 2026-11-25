@@ -1,0 +1,27 @@
+enable
+configure terminal
+hostname SW-BR2
+no ip domain-lookup
+vlan 60
+ name BRANCH-STAFF
+vlan 70
+ name BRANCH-STUDENTS
+exit
+interface FastEthernet0/1
+ description BR-PC3 (VLAN 70 BRANCH-STUDENTS)
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+exit
+interface FastEthernet0/2
+ description BR-PC4 (VLAN 70 BRANCH-STUDENTS)
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+exit
+interface GigabitEthernet0/1
+ description Trunk to SW-BR1 G0/2
+ switchport mode trunk
+exit
+end
+write memory
