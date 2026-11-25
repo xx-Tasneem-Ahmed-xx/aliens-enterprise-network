@@ -1,0 +1,236 @@
+R-HQ1>enable
+R-HQ1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES unset  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.50  192.168.50.1    YES manual up                    up 
+GigabitEthernet0/1     10.0.0.5        YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R-HQ1#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.6 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
+O       10.0.0.0/30 [110/2] via 10.0.0.6, 01:19:04, GigabitEthernet0/1
+C       10.0.0.4/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.5/32 is directly connected, GigabitEthernet0/1
+     192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.10.0/24 is directly connected, GigabitEthernet0/0.10
+L       192.168.10.1/32 is directly connected, GigabitEthernet0/0.10
+     192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.20.0/24 is directly connected, GigabitEthernet0/0.20
+L       192.168.20.1/32 is directly connected, GigabitEthernet0/0.20
+     192.168.30.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.30.0/24 is directly connected, GigabitEthernet0/0.30
+L       192.168.30.1/32 is directly connected, GigabitEthernet0/0.30
+     192.168.50.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.50.0/24 is directly connected, GigabitEthernet0/0.50
+L       192.168.50.1/32 is directly connected, GigabitEthernet0/0.50
+O    192.168.60.0/24 [110/3] via 10.0.0.6, 01:18:54, GigabitEthernet0/1
+O    192.168.70.0/24 [110/3] via 10.0.0.6, 01:18:54, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.6, 01:22:00, GigabitEthernet0/1
+
+
+R-HQ1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:32    10.0.0.6        GigabitEthernet0/1
+R-HQ1#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.10.0 0.0.0.255 area 0
+    192.168.20.0 0.0.0.255 area 0
+    192.168.30.0 0.0.0.255 area 0
+    192.168.50.0 0.0.0.255 area 0
+    10.0.0.4 0.0.0.3 area 0
+  Passive Interface(s): 
+    Vlan1
+    GigabitEthernet0/0
+    GigabitEthernet0/2
+    GigabitEthernet0/0.10
+    GigabitEthernet0/0.20
+    GigabitEthernet0/0.30
+    GigabitEthernet0/0.50
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:22:44
+    2.2.2.2              110      00:19:48
+    3.3.3.3              110      00:19:49
+  Distance: (default is 110)
+
+
+R-HQ1#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.10.21    000C.85A7.8D25           --                     Automatic
+192.168.10.22    0001.97D2.0249           --                     Automatic
+192.168.20.21    0003.E4E4.5A3C           --                     Automatic
+192.168.20.22    000D.BD03.D2A3           --                     Automatic
+192.168.30.21    00E0.8F0D.2425           --                     Automatic
+192.168.30.22    00D0.97E7.DD14           --                     Automatic
+192.168.30.23    0060.3ECC.B888           --                     Automatic
+R-HQ1#
+
+
+R-HQ1#show access-lists
+Extended IP access list ENG-IN
+    10 deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www (507 match(es))
+    20 permit ip any any (27 match(es))
+
+R-HQ1#show running-config
+Building configuration...
+
+Current configuration : 2244 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-HQ1
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.20
+ip dhcp excluded-address 192.168.20.1 192.168.20.20
+ip dhcp excluded-address 192.168.30.1 192.168.30.20
+!
+ip dhcp pool HQ-ADMIN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.50.10
+ip dhcp pool HQ-ENGINEERING
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 192.168.50.10
+ip dhcp pool HQ-IT
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.50.10
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524E3M8-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description Trunk to SW-HQ1 (router-on-a-stick)
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ description ADMIN gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ description ENGINEERING gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip access-group ENG-IN in
+!
+interface GigabitEthernet0/0.30
+ description IT gateway
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+!
+interface GigabitEthernet0/0.50
+ description SERVERS gateway
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description Link to R-HQ2
+ ip address 10.0.0.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ network 192.168.30.0 0.0.0.255 area 0
+ network 192.168.50.0 0.0.0.255 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended ENG-IN
+ deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+

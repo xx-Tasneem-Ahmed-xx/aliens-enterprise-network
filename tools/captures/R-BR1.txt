@@ -1,0 +1,212 @@
+R-BR1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES unset  up                    up 
+GigabitEthernet0/0.60  192.168.60.1    YES manual up                    up 
+GigabitEthernet0/0.70  192.168.70.1    YES manual up                    up 
+GigabitEthernet0/1     10.0.0.2        YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R-BR1#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.2/32 is directly connected, GigabitEthernet0/1
+O       10.0.0.4/30 [110/2] via 10.0.0.1, 01:15:12, GigabitEthernet0/1
+O    192.168.10.0/24 [110/3] via 10.0.0.1, 01:15:12, GigabitEthernet0/1
+O    192.168.20.0/24 [110/3] via 10.0.0.1, 01:15:12, GigabitEthernet0/1
+O    192.168.30.0/24 [110/3] via 10.0.0.1, 01:15:12, GigabitEthernet0/1
+O    192.168.50.0/24 [110/3] via 10.0.0.1, 01:15:12, GigabitEthernet0/1
+     192.168.60.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.60.0/24 is directly connected, GigabitEthernet0/0.60
+L       192.168.60.1/32 is directly connected, GigabitEthernet0/0.60
+     192.168.70.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.70.0/24 is directly connected, GigabitEthernet0/0.70
+L       192.168.70.1/32 is directly connected, GigabitEthernet0/0.70
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.1, 01:15:12, GigabitEthernet0/1
+
+
+
+
+R-BR1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:37    10.0.0.1        GigabitEthernet0/1
+R-BR1#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 3.3.3.3
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.60.0 0.0.0.255 area 0
+    192.168.70.0 0.0.0.255 area 0
+    10.0.0.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    Vlan1
+    GigabitEthernet0/0
+    GigabitEthernet0/2
+    GigabitEthernet0/0.60
+    GigabitEthernet0/0.70
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:18:31
+    2.2.2.2              110      00:15:35
+    3.3.3.3              110      00:15:35
+  Distance: (default is 110)
+
+
+
+R-BR1#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.60.21    0060.3EDD.08C1           --                     Automatic
+192.168.60.22    0003.E4E5.4AB5           --                     Automatic
+192.168.70.21    000A.41CC.15B4           --                     Automatic
+192.168.70.22    0000.0C83.C2AA           --                     Automatic
+R-BR1#show access-lists
+Extended IP access list BRANCH-STUDENTS-IN
+    10 deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255 (8 match(es))
+    20 permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www (15 match(es))
+    30 permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain (4 match(es))
+    40 permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+    50 permit ip any any (20 match(es))
+
+R-BR1#show running-config
+Building configuration...
+
+Current configuration : 1978 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-BR1
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.60.1 192.168.60.20
+ip dhcp excluded-address 192.168.70.1 192.168.70.20
+!
+ip dhcp pool BRANCH-STAFF
+ network 192.168.60.0 255.255.255.0
+ default-router 192.168.60.1
+ dns-server 192.168.50.10
+ip dhcp pool BRANCH-STUDENTS
+ network 192.168.70.0 255.255.255.0
+ default-router 192.168.70.1
+ dns-server 192.168.50.10
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15247O1J-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description Trunk to SW-BR1 (router-on-a-stick)
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.60
+ description BRANCH-STAFF gateway
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+!
+interface GigabitEthernet0/0.70
+ description BRANCH-STUDENTS gateway
+ encapsulation dot1Q 70
+ ip address 192.168.70.1 255.255.255.0
+ ip access-group BRANCH-STUDENTS-IN in
+!
+interface GigabitEthernet0/1
+ description Link to R-HQ2
+ ip address 10.0.0.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ network 192.168.60.0 0.0.0.255 area 0
+ network 192.168.70.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended BRANCH-STUDENTS-IN
+ deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
+ permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+ permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+

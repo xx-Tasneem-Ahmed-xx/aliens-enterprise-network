@@ -1,0 +1,193 @@
+SW-HQ1#enable
+SW-HQ1#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/6, Fa0/7, Fa0/8, Fa0/9
+                                                Fa0/10, Fa0/11, Fa0/12, Fa0/13
+                                                Fa0/14, Fa0/15, Fa0/16, Fa0/17
+                                                Fa0/18, Fa0/19, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   ADMIN                            active    Fa0/1, Fa0/2, Fa0/5
+20   ENGINEERING                      active    Fa0/3
+30   IT                               active    Fa0/4
+50   SERVERS                          active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+SW-HQ1#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+Gig0/2      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      1-1005
+Gig0/2      1-1005
+
+Port        Vlans allowed and active in management domain
+Gig0/1      1,10,20,30,50
+Gig0/2      1,10,20,30,50
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      1,10,20,30,50
+Gig0/2      1,10,20,30,50
+
+SW-HQ1#show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0060.2f25.b919    DYNAMIC     Gig0/2
+   1    0060.5cdb.9701    DYNAMIC     Gig0/1
+  10    0060.2f25.b919    DYNAMIC     Gig0/2
+  10    0060.5cdb.9701    DYNAMIC     Gig0/1
+  20    0060.2f25.b919    DYNAMIC     Gig0/2
+  20    0060.5cdb.9701    DYNAMIC     Gig0/1
+  30    0060.2f25.b919    DYNAMIC     Gig0/2
+  30    0060.5cdb.9701    DYNAMIC     Gig0/1
+  50    0060.2f25.b919    DYNAMIC     Gig0/2
+  50    0060.5cdb.9701    DYNAMIC     Gig0/1
+SW-HQ1#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1     HQ-PC1 (VLAN 10 AD connected    10         a-full  a-100 10/100BaseTX
+Fa0/2     HQ-PC2 (VLAN 10 AD connected    10         a-full  a-100 10/100BaseTX
+Fa0/3     HQ-PC3 (VLAN 20 EN connected    20         a-full  a-100 10/100BaseTX
+Fa0/4     HQ-PC4 (VLAN 30 IT connected    30         a-full  a-100 10/100BaseTX
+Fa0/5     ADMIN-WEB (VLAN 10 connected    10         a-full  a-100 10/100BaseTX
+Fa0/6                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/7                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/8                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/9                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/10                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/11                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/12                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/13                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/14                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/15                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/16                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/17                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/18                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/19                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/20                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/21                       notconnect   1          auto    auto  10/100BaseTX
+\
+
+SW-HQ1#show running-config
+Building configuration...
+
+Current configuration : 1774 bytes
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-HQ1
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description HQ-PC1 (VLAN 10 ADMIN)
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/2
+ description HQ-PC2 (VLAN 10 ADMIN)
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ description HQ-PC3 (VLAN 20 ENGINEERING)
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description HQ-PC4 (VLAN 30 IT)
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ description ADMIN-WEB (VLAN 10 ADMIN)
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ description Trunk to R-HQ1 G0/0
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description Trunk to SW-HQ2 G0/1
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+

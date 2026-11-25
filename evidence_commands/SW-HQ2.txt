@@ -1,0 +1,7 @@
+enable
+terminal length 0
+show vlan brief
+show interfaces trunk
+show mac address-table
+show interfaces status
+show running-config

@@ -1,0 +1,54 @@
+enable
+configure terminal
+hostname R-BR1
+no ip domain-lookup
+ip access-list extended BRANCH-STUDENTS-IN
+ deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq 80
+ permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq 53
+ permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq 53
+ permit ip any any
+exit
+interface GigabitEthernet0/0
+ description Trunk to SW-BR1 (router-on-a-stick)
+ no ip address
+ no shutdown
+exit
+interface GigabitEthernet0/0.60
+ description BRANCH-STAFF gateway
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+exit
+interface GigabitEthernet0/0.70
+ description BRANCH-STUDENTS gateway
+ encapsulation dot1Q 70
+ ip address 192.168.70.1 255.255.255.0
+ ip access-group BRANCH-STUDENTS-IN in
+exit
+interface GigabitEthernet0/1
+ description Link to R-HQ2
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+exit
+ip dhcp excluded-address 192.168.60.1 192.168.60.20
+ip dhcp excluded-address 192.168.70.1 192.168.70.20
+ip dhcp pool BRANCH-STAFF
+ network 192.168.60.0 255.255.255.0
+ default-router 192.168.60.1
+ dns-server 192.168.50.10
+exit
+ip dhcp pool BRANCH-STUDENTS
+ network 192.168.70.0 255.255.255.0
+ default-router 192.168.70.1
+ dns-server 192.168.50.10
+exit
+router ospf 1
+ router-id 3.3.3.3
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ network 192.168.60.0 0.0.0.255 area 0
+ network 192.168.70.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+exit
+end
+write memory

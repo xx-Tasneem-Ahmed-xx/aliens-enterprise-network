@@ -1,0 +1,11 @@
+enable
+terminal length 0
+show ip interface brief
+show ip route
+show ip ospf neighbor
+show ip protocols
+show ip dhcp binding
+show access-lists
+show ip nat translations
+show ip nat statistics
+show running-config
