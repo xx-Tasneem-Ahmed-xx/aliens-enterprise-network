@@ -1,9 +1,9 @@
 {
-  "group_number": "XX",
+  "group_number": "8",
   "members": [
-    {"name": "Tasneem Ahmed Sayed", "id": "9230295", "role": "Network Infrastructure Engineer"},
-    {"name": "Doha Ahmed", "id": "9230491", "role": "Routing Engineer"},
-    {"name": "Gehad Nasser", "id": "9230313", "role": "Network Services Engineer"},
+    {"name": "Tasneem Ahmed Sayed", "id": "9230295", "role": "Routing Engineer"},
+    {"name": "Doha Ahmed", "id": "9230491", "role": "Network Services Engineer"},
+    {"name": "Gehad Nasser", "id": "9230313", "role": "Network Infrastructure Engineer"},
     {"name": "Esraa Hassan", "id": "9230209", "role": "Network Security and Testing Engineer"}
   ],
   "leases": {
