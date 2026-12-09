@@ -1,7 +1,7 @@
 enable
 configure terminal
 hostname R-HQ2
-no ip domain-lookup
+no ip domain-lookup # this command disables DNS lookups on the router, which can prevent delays when a mistyped command is entered
 interface GigabitEthernet0/0
  description Link to R-HQ1
  ip address 10.0.0.6 255.255.255.252
@@ -24,9 +24,9 @@ router ospf 1
  router-id 2.2.2.2
  network 10.0.0.4 0.0.0.3 area 0
  network 10.0.0.0 0.0.0.3 area 0
- default-information originate
+ default-information originate # to advertise default route to other routers in the OSPF domain, without this, other routers will not know how to reach the internet
 exit
-ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.1 # this command sets a default route to the ISP router, which allows the router to forward traffic to the internet
 access-list 1 permit 192.168.10.0 0.0.0.255
 access-list 1 permit 192.168.20.0 0.0.0.255
 access-list 1 permit 192.168.30.0 0.0.0.255

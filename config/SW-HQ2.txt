@@ -13,7 +13,7 @@ vlan 50
 exit
 interface FastEthernet0/1
  description HQ-PC5 (VLAN 20 ENGINEERING)
- switchport mode access
+ switchport mode access # this command sets the interface to access mode, which means it will only carry traffic for a single VLAN
  switchport access vlan 20
  spanning-tree portfast
 exit

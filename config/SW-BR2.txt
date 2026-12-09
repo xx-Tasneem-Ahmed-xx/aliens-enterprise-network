@@ -11,7 +11,7 @@ interface FastEthernet0/1
  description BR-PC3 (VLAN 70 BRANCH-STUDENTS)
  switchport mode access
  switchport access vlan 70
- spanning-tree portfast
+ spanning-tree portfast # to prevent STP from blocking the port and allow immediate connectivity, without this, the port will be blocked for 30 seconds before it can forward traffic
 exit
 interface FastEthernet0/2
  description BR-PC4 (VLAN 70 BRANCH-STUDENTS)

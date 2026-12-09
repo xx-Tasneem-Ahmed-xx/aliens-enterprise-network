@@ -23,7 +23,7 @@ interface GigabitEthernet0/0.70
  description BRANCH-STUDENTS gateway
  encapsulation dot1Q 70
  ip address 192.168.70.1 255.255.255.0
- ip access-group BRANCH-STUDENTS-IN in
+ ip access-group BRANCH-STUDENTS-IN in # in indicates that the access list will be applied to incoming traffic on this interface, without this, the access list will not be applied and the traffic will not be filtered
 exit
 interface GigabitEthernet0/1
  description Link to R-HQ2
